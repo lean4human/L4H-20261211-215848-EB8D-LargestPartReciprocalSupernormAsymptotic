@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215848-EB8D-LargestPartReciprocalSupernormAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $\\operatorname{Max}(n)$ be the set of all finite integer partitions whose largest part is exactly $n$. Define the sum of reciprocal supernorms\n$$\n\\widehat W_{\\max}(n)=\\sum_{\\lambda\\in\\operatorname{Max}(n)}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nThe asymptotic asserted by Lagarias and Sun is\n$$\n\\widehat W_{\\max}(n)\\sim\\frac{e^\\gamma}{n}\\qquad(n\\to\\infty,\\ n\\in\\mathbb N),\n$$\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $n\\widehat W_{\\max}(n)$ tends to $e^\\gamma$.\n\nThe authors posed this asymptotic as a conjecture in the first version of their preprint. It follows from the paper’s exact product for the cumulative sum, its cumulative asymptotic, and its bounds for the prime indexed by the largest part.",
+          "title": "Lagarias–Sun asymptotic for reciprocal supernorm sums by largest part",
+          "value": "Formalizes the leading term for the sum at a fixed largest part, including convergence over all multiplicities and the Euler–Mascheroni constant in the limiting coefficient."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $\\operatorname{Max}(n)$ 为最大部件恰为 $n$ 的全体有限整数分拆。定义倒数超范数和\n$$\n\\widehat W_{\\max}(n)=\\sum_{\\lambda\\in\\operatorname{Max}(n)}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias 与 Sun 提出的渐近式为\n$$\n\\widehat W_{\\max}(n)\\sim\\frac{e^\\gamma}{n}\\qquad(n\\to\\infty,\\ n\\in\\mathbb N),\n$$\n其中 $\\gamma$ 是欧拉–马歇罗尼常数。等价地，$n\\widehat W_{\\max}(n)$ 趋于 $e^\\gamma$。\n\n两位作者在预印本首版中将此渐近式列为猜想。它可由文中的累积和乘积恒等式、累积和渐近式及相应的素数界推出。",
+          "title": "Lagarias 与 Sun 关于按最大部件求倒数超范数和的渐近式",
+          "value": "形式化固定最大部件时倒数超范数和的首项，包括对所有重数求和的收敛性，以及极限系数中的欧拉–马歇罗尼常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "Section Three, subsection Three, printed page eleven, Conjecture Three dot Seven, Equation Three dot Eighteen.",
+        "path": "README.md",
+        "prior_credit": "Lagarias and Sun posed the conjecture in their first arXiv version. Their difference identity, exact cumulative product, cumulative asymptotic and bounds for the nth prime give a proof of the stated pointwise asymptotic.",
+        "revision": "b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
+        "sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193"
+      },
+      "state": "preparing",
+      "target_digest": "82d61eac69c9f4cc00986bb6a7510a3c1aa4f2355dd0593eb4cf2e4eef95ed80"
+    }
+  }
 }
