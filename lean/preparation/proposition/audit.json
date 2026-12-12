@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first positive index there is one coordinate and its value ranges over all positive natural numbers. The zero index has its own conjunct.",
+      "clause": "largest-part-ensemble",
+      "conclusion": "The subtype represents exactly the paper’s partitions whose largest part equals the specified positive value. Each partition yields one summation index.",
+      "definitions": "Coordinate zero records part one. Coordinate j records part j plus one, so the last coordinate records the specified largest part. The multiplicities reconstruct a unique partition in nonincreasing order.",
+      "dependencies": "The paper’s multiplicity notation in Section Two and its ensemble definition in subsection Three give the correspondence. Mathlib supplies the finite index and its last element.",
+      "hypotheses": "The last multiplicity must be positive. Every other multiplicity may be any natural number, including zero. Finite coordinate length bounds the available part values.",
+      "nonvacuity": "A single copy of the maximal part gives an element of every such subtype. Arbitrarily many copies give infinitely many elements.",
+      "quantifiers": "For each natural number in the binder, the positive largest part is its successor. The subtype ranges over every eligible multiplicity function.",
+      "scope_and_credit": "This clause matches the exact maximum ensemble defined by Lagarias and Sun on printed page six and used in their conjecture on printed page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent parts have exponent zero and contribute one. The first part uses the prime two. The empty partition product is handled by the separate zero weight.",
+      "clause": "prime-product",
+      "conclusion": "The finite product over the coordinate factors equals the paper’s supernorm for the represented partition, with every repeated occurrence counted.",
+      "definitions": "The natural prime enumeration starts with index zero at two. Casting its value to the reals and raising it to the coordinate multiplicity groups equal factors in the paper’s part product.",
+      "dependencies": "The source definitions are in Section Two and the prime indexing convention is repeated in Section Four. Mathlib natural enumeration, real powers with natural exponents, and finite products give the translation.",
+      "hypotheses": "All represented part values are positive and every exponent is a natural number. There is no mathematical restriction to distinct parts.",
+      "nonvacuity": "A prime gives a strictly positive real base, and every natural power of that base is positive. The reciprocal of the finite product is therefore well defined.",
+      "quantifiers": "The product includes each coordinate of the finite part range. At each coordinate the exponent is the full multiplicity of that part.",
+      "scope_and_credit": "The authors’ supernorm convention assigns a prime to each part, following the work on supernorms they cite. This is the weight used in their exact largest part statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is represented directly. The successor index in the sum clauses starts at one, so the two index cases are disjoint and exhaustive.",
+      "clause": "empty-partition",
+      "conclusion": "The weight at zero equals one, the sum of the reciprocals over the singleton containing the empty partition.",
+      "definitions": "The source sets the largest part and supernorm of the empty partition to zero and one respectively. The reciprocal of one yields its contribution.",
+      "dependencies": "The conventions on printed page five and the definition of the largest part ensemble on printed page six determine the zero term.",
+      "hypotheses": "The paper’s remaining partitions have positive parts and therefore have positive largest part. The zero class consists of the empty partition.",
+      "nonvacuity": "The paper explicitly includes the empty partition in the space of finite partitions. Its contribution fixes a genuine boundary value.",
+      "quantifiers": "The equality fixes the zero component of the same real sequence used in all the positive index sums and in the limit.",
+      "scope_and_credit": "Lagarias and Sun give these conventions in Section Two. The explicit Lean equality preserves them when the positive cases are represented by vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum relation begins at largest part one. At largest part zero the singleton empty partition sum is expressed by the separate equality.",
+      "clause": "convergent-weight",
+      "conclusion": "The assigned value is the actual real reciprocal supernorm sum. Uniqueness of the sum in the reals prevents arbitrary choices of sequence values.",
+      "definitions": "Each real summand is the reciprocal of the product of the prime powers. The sum relation expresses convergence of the net of finite partial sums to the assigned value.",
+      "dependencies": "Equation Three dot Three defines the sum. Theorem Five dot One and its proof give convergence for the cumulative ensemble, which contains the exact largest part ensemble.",
+      "hypotheses": "The summands are positive and the positive maximum ensemble is infinite. The target requires a convergent sum at every positive index, with no summability premise supplied by a caller.",
+      "nonvacuity": "Each eligible vector contributes a strictly positive term. The paper’s finite product of convergent geometric series bounds the sum for every positive index.",
+      "quantifiers": "For every positive largest part the sum runs over all admissible multiplicity vectors. The single existential sequence assigns a value to each such index.",
+      "scope_and_credit": "This obligation implements the sum used by Lagarias and Sun in Conjecture Three dot Seven. The cumulative product is a source for convergence and for the written deduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison term is used only on the positive tail. The separate zero weight determines the initial sequence value without dividing by zero.",
+      "clause": "natural-index-asymptotic",
+      "conclusion": "The positive-direction limit is equivalent to the ratio of the exact largest part sum to the paper’s leading term tending to one. Both statements fix the same coefficient.",
+      "definitions": "The sequence is the real product of the natural index and its unique sum. The target constant is the real exponential of the Euler–Mascheroni constant.",
+      "dependencies": "The paper’s Equation Three dot Eighteen states the asymptotic. Its exact difference, product, cumulative estimate, and indexed prime bounds support the dossier’s written deduction.",
+      "hypotheses": "The index is eventually positive and the real exponential is positive. These facts permit division by the paper’s comparison term on the tail.",
+      "nonvacuity": "The sum obligations specify the sequence before its limit is asserted. The claim fixes a strictly positive limit for the entire tail.",
+      "quantifiers": "For each positive real tolerance there is a natural threshold after which every natural index meets the tolerance. The limit ranges over all sufficiently large natural indices.",
+      "scope_and_credit": "Lagarias and Sun proposed this exact asymptotic in the first arXiv version. The written deduction is recorded in the Trureturing dossier and covers the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78b04d8454f4a15f53d57a856f337e07aebda9bafcb0696aef131d9fce98a8fb",
+  "repository": "lean4human/L4H-20261211-215848-EB8D-LargestPartReciprocalSupernormAsymptotic",
+  "reviewer_operation": "site-review-pQCxihMsMOI1E_PpPCvDqfjFV_4iQSeN8z7XoFU80_M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the paper jointly specify the natural index, the exact largest part ensemble, the prime product with multiplicities, the empty partition, and the reciprocal sum. The five anchors cover every part of the frozen proposition. The correspondence uses multiplicity vectors for all positive index classes and the single zero value for the empty partition. The limit asserts the same asymptotic because the natural index is eventually positive and the exponential comparison constant is positive.",
+  "source_digest": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193",
+  "target_id": "proposition"
+}
