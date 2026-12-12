@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, let $\\operatorname{Max}(n)$ be the set of all finite integer partitions whose largest part is exactly $n$.",
+      "id": "largest-part-ensemble",
+      "lean_fragment": "fun m : {m : Fin (n + 1) → ℕ // 0 < m (Fin.last n)} =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_k$ for the $k$-th prime in increasing order, with $p_1=2$. If $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ has positive parts in nonincreasing order, its supernorm is $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$, counting each occurrence of a repeated part.",
+      "id": "prime-product",
+      "lean_fragment": "(fun j : Fin (n + 1) => (Nat.nth Nat.Prime j.val : ℝ) ^ m.val j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty partition has largest part zero and supernorm one.",
+      "id": "empty-partition",
+      "lean_fragment": "weights 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the sum of reciprocal supernorms\n$$\n\\widehat W_{\\max}(n)=\\sum_{\\lambda\\in\\operatorname{Max}(n)}\\frac{1}{\\widehat N(\\lambda)}.\n$$",
+      "id": "convergent-weight",
+      "lean_fragment": "(∀ n : ℕ,\n      HasSum\n        (fun m : {m : Fin (n + 1) → ℕ // 0 < m (Fin.last n)} =>\n          1 / Finset.prod Finset.univ\n            (fun j : Fin (n + 1) => (Nat.nth Nat.Prime j.val : ℝ) ^ m.val j))\n        (weights (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widehat W_{\\max}(n)\\sim\\frac{e^\\gamma}{n}\\qquad(n\\to\\infty,\\ n\\in\\mathbb N),\n$$\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $n\\widehat W_{\\max}(n)$ tends to $e^\\gamma$.",
+      "id": "natural-index-asymptotic",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (n : ℝ) * weights n) Filter.atTop\n      (nhds (Real.exp Real.eulerMascheroniConstant))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies convergence of the reciprocal supernorm sum for every positive largest part and fixes the empty partition contribution. It asserts that multiplying each sum by its largest part gives a sequence that tends to the exponential of the Euler–Mascheroni constant.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun posed the question in Conjecture Three dot Seven of their first arXiv version. Their cumulative product identity and asymptotic, together with the indexed prime bounds cited in the paper, yield the result. The Trureturing dossier records the written deduction.",
+      "motivation": "The reciprocal supernorm statistics group partitions by size, perimeter, or largest part. The largest part question asks for a leading term at each exact value of the largest part. Every positive value allows infinitely many partitions.",
+      "statement": "For each nonnegative integer $n$, let $\\operatorname{Max}(n)$ be the set of all finite integer partitions whose largest part is exactly $n$. Define the sum of reciprocal supernorms\n$$\n\\widehat W_{\\max}(n)=\\sum_{\\lambda\\in\\operatorname{Max}(n)}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nThe asymptotic asserted by Lagarias and Sun is\n$$\n\\widehat W_{\\max}(n)\\sim\\frac{e^\\gamma}{n}\\qquad(n\\to\\infty,\\ n\\in\\mathbb N),\n$$\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $n\\widehat W_{\\max}(n)$ tends to $e^\\gamma$.\n\nThe authors posed this asymptotic as a conjecture in the first version of their preprint. It follows from the paper’s exact product for the cumulative sum, its cumulative asymptotic, and its bounds for the prime indexed by the largest part.",
+      "title": "Lagarias–Sun asymptotic for reciprocal supernorm sums by largest part"
+    },
+    "zh": {
+      "contribution": "形式化命题要求每个正的最大部件所对应的倒数超范数和收敛，并规定空分拆的贡献。各项和乘以相应的最大部件后，所得数列趋向欧拉–马歇罗尼常数的指数。",
+      "credit": "Jeffrey C. Lagarias 与 Chenyang Sun 在首版预印本的猜想三点七提出此问。两位作者的累积乘积恒等式和渐近式与论文引用的素数界一起推出结论。Trureturing 题档记载了书面推导。",
+      "motivation": "倒数超范数统计可以按分拆的大小、周长或最大部件分组。此问求最大部件取精确值时的渐近首项，每个正的最大部件都对应无穷多个分拆。",
+      "statement": "对每个非负整数 $n$，令 $\\operatorname{Max}(n)$ 为最大部件恰为 $n$ 的全体有限整数分拆。定义倒数超范数和\n$$\n\\widehat W_{\\max}(n)=\\sum_{\\lambda\\in\\operatorname{Max}(n)}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias 与 Sun 提出的渐近式为\n$$\n\\widehat W_{\\max}(n)\\sim\\frac{e^\\gamma}{n}\\qquad(n\\to\\infty,\\ n\\in\\mathbb N),\n$$\n其中 $\\gamma$ 是欧拉–马歇罗尼常数。等价地，$n\\widehat W_{\\max}(n)$ 趋于 $e^\\gamma$。\n\n两位作者在预印本首版中将此渐近式列为猜想。它可由文中的累积和乘积恒等式、累积和渐近式及相应的素数界推出。",
+      "title": "Lagarias 与 Sun 关于按最大部件求倒数超范数和的渐近式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215848-EB8D-LargestPartReciprocalSupernormAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The empty partition supplies the sole contribution at largest part zero. The smallest positive largest part is covered by the one coordinate case, which includes every positive number of copies of part one.",
+    "correspondence": {
+      "conclusion": "The product of the natural index, cast to a real number, with its assigned reciprocal supernorm sum tends to the exponential of the Euler–Mascheroni constant.",
+      "correspondence": "The paper places the positive constant over the natural index. That index is eventually positive, so multiplication by it turns the asymptotic ratio tending to one into the asserted real limit and conversely.",
+      "definitions": "The multiplicity at each coordinate records occurrences of the corresponding positive part. The prime indexed by the part supplies the multiplicative factor. The reciprocal of the resulting real product is the summand.",
+      "hypotheses": "Every positive largest part is included. Its multiplicity is positive, and the multiplicities of smaller parts are arbitrary natural numbers. Convergence of these sums is included in the target.",
+      "reviewer": "site-review-pQCxihMsMOI1E_PpPCvDqfjFV_4iQSeN8z7XoFU80_M",
+      "scope": "The target treats all finite partitions in the exact largest part ensemble of the original conjecture. The paper gives cumulative results as inputs, and the frozen conclusion concerns the individual sums.",
+      "source_statement": "Lagarias and Sun, arXiv first version, Section Three, subsection Three, printed page eleven, Conjecture Three dot Seven and Equation Three dot Eighteen, give the exact largest part asymptotic for reciprocal supernorms."
+    },
+    "dependencies": "Mathlib provides natural and real arithmetic, prime enumeration, finite products, unconditional summation, the natural at top filter, and the real exponential and Euler–Mascheroni constant. The written deduction uses the authors’ exact cumulative difference, the product theorem, the cumulative estimate, and indexed prime bounds.",
+    "domains": "Indices and multiplicities are natural numbers. A finite function represents multiplicities for the positive parts up to the specified maximum. Summands, sums, and the eventual limit take values in the real numbers.",
+    "nonvacuity": "A partition with one occurrence of the specified largest part exists at every positive index. Varying its multiplicity yields infinitely many eligible partitions. The sum relation fixes its real value through uniqueness of limits.",
+    "preparer": "site-publication-b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
+    "reviewer": "site-review-pQCxihMsMOI1E_PpPCvDqfjFV_4iQSeN8z7XoFU80_M",
+    "source_sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193",
+    "target_digest": "82d61eac69c9f4cc00986bb6a7510a3c1aa4f2355dd0593eb4cf2e4eef95ed80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Section Three, subsection Three, printed page eleven, Conjecture Three dot Seven, Equation Three dot Eighteen.",
+    "path": "README.md",
+    "prior_credit": "Lagarias and Sun posed the conjecture in their first arXiv version. Their difference identity, exact cumulative product, cumulative asymptotic and bounds for the nth prime give a proof of the stated pointwise asymptotic.",
+    "revision": "b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
+    "sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193"
+  },
+  "source_digest": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193",
+  "sources": {
+    "README.md": {
+      "sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ weights : ℕ → ℝ,\n    weights 0 = 1 ∧\n    (∀ n : ℕ,\n      HasSum\n        (fun m : {m : Fin (n + 1) → ℕ // 0 < m (Fin.last n)} =>\n          1 / Finset.prod Finset.univ\n            (fun j : Fin (n + 1) => (Nat.nth Nat.Prime j.val : ℝ) ^ m.val j))\n        (weights (n + 1))) ∧\n    Filter.Tendsto (fun n : ℕ => (n : ℝ) * weights n) Filter.atTop\n      (nhds (Real.exp Real.eulerMascheroniConstant))\n",
+    "state": "preparing",
+    "target_digest": "82d61eac69c9f4cc00986bb6a7510a3c1aa4f2355dd0593eb4cf2e4eef95ed80"
+  },
+  "target_id": "proposition"
+}
