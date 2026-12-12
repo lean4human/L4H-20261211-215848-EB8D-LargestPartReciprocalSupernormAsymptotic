@@ -24,6 +24,30 @@
           "value": "形式化固定最大部件时倒数超范数和的首项，包括对所有重数求和的收敛性，以及极限系数中的欧拉–马歇罗尼常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition supplies the sole contribution at largest part zero. The smallest positive largest part is covered by the one coordinate case, which includes every positive number of copies of part one.",
+        "correspondence": {
+          "conclusion": "The product of the natural index, cast to a real number, with its assigned reciprocal supernorm sum tends to the exponential of the Euler–Mascheroni constant.",
+          "correspondence": "The paper places the positive constant over the natural index. That index is eventually positive, so multiplication by it turns the asymptotic ratio tending to one into the asserted real limit and conversely.",
+          "definitions": "The multiplicity at each coordinate records occurrences of the corresponding positive part. The prime indexed by the part supplies the multiplicative factor. The reciprocal of the resulting real product is the summand.",
+          "hypotheses": "Every positive largest part is included. Its multiplicity is positive, and the multiplicities of smaller parts are arbitrary natural numbers. Convergence of these sums is included in the target.",
+          "reviewer": "site-review-pQCxihMsMOI1E_PpPCvDqfjFV_4iQSeN8z7XoFU80_M",
+          "scope": "The target treats all finite partitions in the exact largest part ensemble of the original conjecture. The paper gives cumulative results as inputs, and the frozen conclusion concerns the individual sums.",
+          "source_statement": "Lagarias and Sun, arXiv first version, Section Three, subsection Three, printed page eleven, Conjecture Three dot Seven and Equation Three dot Eighteen, give the exact largest part asymptotic for reciprocal supernorms."
+        },
+        "dependencies": "Mathlib provides natural and real arithmetic, prime enumeration, finite products, unconditional summation, the natural at top filter, and the real exponential and Euler–Mascheroni constant. The written deduction uses the authors’ exact cumulative difference, the product theorem, the cumulative estimate, and indexed prime bounds.",
+        "domains": "Indices and multiplicities are natural numbers. A finite function represents multiplicities for the positive parts up to the specified maximum. Summands, sums, and the eventual limit take values in the real numbers.",
+        "evidence": {
+          "audit_sha256": "f1a2b8a83375efddf44a8b7caa633edc26ae3fae20582cbe5c6d11a1d16674ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78b04d8454f4a15f53d57a856f337e07aebda9bafcb0696aef131d9fce98a8fb"
+        },
+        "nonvacuity": "A partition with one occurrence of the specified largest part exists at every positive index. Varying its multiplicity yields infinitely many eligible partitions. The sum relation fixes its real value through uniqueness of limits.",
+        "preparer": "site-publication-b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
+        "reviewer": "site-review-pQCxihMsMOI1E_PpPCvDqfjFV_4iQSeN8z7XoFU80_M",
+        "source_sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193",
+        "target_digest": "82d61eac69c9f4cc00986bb6a7510a3c1aa4f2355dd0593eb4cf2e4eef95ed80"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "b788fa1f965f0afdd5e0ea5d0beb9b1212eead15",
         "sha256": "9a5f727fe2ee07944dae170f2cf1eb1e85be8c7c3beb6e481d03908e1e750193"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82d61eac69c9f4cc00986bb6a7510a3c1aa4f2355dd0593eb4cf2e4eef95ed80"
     }
   }
